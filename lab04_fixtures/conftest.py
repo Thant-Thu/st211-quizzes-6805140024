@@ -1,0 +1,23 @@
+"""Fixtures shared by every test module in lab04_fixtures (no imports needed)."""
+import pytest
+
+from lab02_effective_tests.bank import BankAccount
+
+
+@pytest.fixture
+def empty_account():
+    return BankAccount(0)
+
+
+@pytest.fixture
+def funded_account():
+    return BankAccount(1000)
+
+
+@pytest.fixture
+def sample_users():
+    return [
+        {"id": 1, "name": "Alice", "role": "admin"},
+        {"id": 2, "name": "Bob", "role": "user"},
+        {"id": 3, "name": "Carol", "role": "user"},
+    ]
