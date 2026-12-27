@@ -20,3 +20,8 @@ def test_odd_numbers_are_not_even(number):
 )
 def test_factorial_values(n, expected):
     assert factorial(n) == expected
+
+
+def test_factorial_of_a_negative_number_raises_value_error():
+    with pytest.raises(ValueError, match="Negative not allowed"):
+        factorial(-1)
