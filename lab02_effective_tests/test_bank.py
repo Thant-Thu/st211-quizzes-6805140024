@@ -36,3 +36,26 @@ def test_withdraw_exact_balance_leaves_zero():
     account = BankAccount(100)
 
     assert account.withdraw(100) == 0
+
+
+def test_deposit_negative_amount_raises_value_error():
+    account = BankAccount(100)
+
+    with pytest.raises(ValueError, match="Deposit must be positive"):
+        account.deposit(-10)
+
+
+def test_withdraw_more_than_balance_raises_value_error():
+    account = BankAccount(100)
+
+    with pytest.raises(ValueError, match="Insufficient funds"):
+        account.withdraw(200)
+
+
+def test_failed_withdraw_leaves_balance_unchanged():
+    account = BankAccount(100)
+
+    with pytest.raises(ValueError):
+        account.withdraw(200)
+
+    assert account.balance == 100
