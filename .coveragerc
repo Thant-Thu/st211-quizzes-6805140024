@@ -1,0 +1,26 @@
+[run]
+branch = True
+source =
+    lab01_fundamentals
+    lab02_effective_tests
+    lab03_assertions_organization
+    lab04_fixtures
+    lab05_parameterized
+    lab06_mocking
+    lab07_coverage
+omit =
+    */test_*.py
+    */conftest.py
+    */venv/*
+    */.venv/*
+
+[report]
+show_missing = True
+skip_covered = False
+fail_under = 80
+exclude_lines =
+    pragma: no cover
+    if __name__ == .__main__.:
+
+[html]
+directory = htmlcov
