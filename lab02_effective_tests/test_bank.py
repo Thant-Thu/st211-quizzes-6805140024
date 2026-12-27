@@ -18,3 +18,21 @@ def test_withdraw_decreases_balance():
     new_balance = account.withdraw(30)
 
     assert new_balance == 70
+
+
+# Every test below builds its own account, so the tests are independent:
+# they pass alone, together and in any order.
+def test_each_account_has_its_own_balance():
+    first = BankAccount(100)
+    second = BankAccount(100)
+
+    first.deposit(50)
+
+    assert first.balance == 150
+    assert second.balance == 100
+
+
+def test_withdraw_exact_balance_leaves_zero():
+    account = BankAccount(100)
+
+    assert account.withdraw(100) == 0
