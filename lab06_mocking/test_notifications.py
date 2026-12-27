@@ -14,3 +14,12 @@ def test_notify_user_reports_success_without_sending_real_email():
 def test_notify_user_reports_failure():
     with patch("lab06_mocking.notifications.send_email", return_value=False):
         assert notify_user("a@example.com", "Alice") == "Notification failed"
+
+
+def test_real_send_email_is_blocked_in_the_test_environment():
+    import pytest
+
+    from lab06_mocking.notifications import send_email
+
+    with pytest.raises(ConnectionError):
+        send_email("a@example.com", "Hello")
