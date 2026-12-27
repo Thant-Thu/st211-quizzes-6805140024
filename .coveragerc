@@ -8,6 +8,7 @@ source =
     lab05_parameterized
     lab06_mocking
     lab07_coverage
+    lab08_roman_numerals
 omit =
     */test_*.py
     */conftest.py
