@@ -20,3 +20,10 @@ def test_uppercase_from_json(text, expected):
 )
 def test_login_validation_from_csv(username, password, expected):
     assert is_valid_login(username, password) is expected
+
+
+def test_csv_flag_must_be_true_or_false():
+    from lab05_parameterized.data_loaders import _to_bool
+
+    with pytest.raises(ValueError, match="Expected 'True' or 'False'"):
+        _to_bool("yes")
