@@ -6,6 +6,48 @@ Course 192-211 Automated Software Testing, International College, Siam Universit
 
 This portfolio contains eight Python labs using pytest. Labs 1–7 cover testing fundamentals through code coverage. Lab 8 applies parameterized tests to Roman numeral conversion. Each lab lives in its own package, and the shared configuration lets the full suite run from the repository root.
 
+## Repository structure
+
+```text
+st211-quizzes-6805140024/
+├── lab01_fundamentals/             # Basic assertions and exceptions
+├── lab02_effective_tests/         # Banking, grades and validation
+├── lab03_assertions_organization/ # Assertions, markers and test classes
+├── lab04_fixtures/                # Fixtures, scopes and teardown
+├── lab05_parameterized/           # Parameterization and data-driven tests
+│   └── data/                     # CSV and JSON test inputs
+├── lab06_mocking/                 # Mocks, patches and retries
+├── lab07_coverage/                # Statement and branch coverage exercises
+├── lab08_roman_numerals/           # Roman numeral conversion and tests
+├── .github/workflows/tests.yml    # GitHub Actions test workflow
+├── .coveragerc                    # Coverage settings and 80% threshold
+├── .gitignore                     # Files excluded from Git tracking
+├── pytest.ini                     # Pytest discovery and marker settings
+├── requirements.txt               # Python testing dependencies
+├── conftest.py                    # Shared pytest configuration
+├── quiz-01/                       # Earlier quiz exercise
+├── bank.py                        # Earlier banking exercise
+├── test_bank.py                   # Earlier banking tests
+├── test_dependent.py               # Earlier dependent-test example
+├── test_independent.py             # Earlier independent-test example
+└── README.md                      # Project overview and instructions
+```
+
+Each lab directory contains its Python modules and tests. The `__init__.py` files mark the lab directories as Python packages. Lab 4 also has a local `conftest.py` for its fixtures.
+
+## Tools and Technologies
+
+| Tool | Purpose |
+|---|---|
+| Python | Runs the lab programs and test code. |
+| pytest | Discovers and runs automated tests. |
+| pytest-cov | Measures statement and branch coverage during test runs. |
+| Git | Tracks file changes and commit history. |
+| GitHub | Hosts the repository and its history. |
+| GitHub Actions | Runs the tests and checks the coverage threshold automatically. |
+| Visual Studio Code | Provides an editor and integrated terminal for working on the project. |
+| PowerShell | Runs the Windows setup, testing and Git commands shown in this guide. |
+
 ## Getting started
 
 Use Python 3.10 or 3.12 to match the GitHub Actions workflow. Run these commands from the repository root in PowerShell.
